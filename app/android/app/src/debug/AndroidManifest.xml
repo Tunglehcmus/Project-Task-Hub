@@ -1,7 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<!-- Debug-only overlay: allow cleartext HTTP so QC can hit a local wrangler
-     dev worker at http://10.0.2.2:8787. The release build never sets this, so
-     production traffic to https://project-task-hub.pages.dev stays HTTPS-only. -->
-<manifest xmlns:android="http://schemas.android.com/apk/res/android">
-    <application android:usesCleartextTraffic="true" />
-</manifest>

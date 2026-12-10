@@ -1,7 +1,0 @@
-<resources>
-    <string name="app_name">NTA Task</string>
-    <string name="widget_overview_label">NTA Task · Tổng quan</string>
-    <string name="widget_agenda_label">NTA Task · Lịch việc</string>
-    <string name="reminder_channel_name">Nhắc việc</string>
-    <string name="reminder_channel_desc">Nhắc nhở công việc đến hạn và cần theo dõi</string>
-</resources>
