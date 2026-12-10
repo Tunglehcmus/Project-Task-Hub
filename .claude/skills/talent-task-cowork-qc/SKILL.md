@@ -20,7 +20,7 @@ Use the repo source and local/test runtime as truth. Treat `talent-task.pages.de
 
 ## Required workflow
 
-1. Read `AGENTS.md`, `.agent/PROJECT_STATE.md`, `.agent/DECISIONS.md`, `docs/UI_DESIGN_STANDARD.md`, and `docs/TASK_SHARING_IMPLEMENTATION_PLAN.md`.
+1. Read `AGENTS.md`, `CLAUDE.md`, `docs/UI_DESIGN_STANDARD.md`, and `docs/TASK_SHARING_IMPLEMENTATION_PLAN.md`.
 2. Run GitNexus context/query and upstream impact for every existing symbol to edit. Stop and warn on HIGH/CRITICAL.
 3. Add schema/migration, service and route changes before UI. Keep server-returned capability flags as the UI source of truth.
 4. Keep Owner inside the standard workspace sidebar. Keep Member inside `SharedLayout`.
@@ -28,7 +28,7 @@ Use the repo source and local/test runtime as truth. Treat `talent-task.pages.de
 6. Preserve drafts on tab/layout changes, use 16px mobile inputs, and keep touch targets at least 44px.
 7. Add API contract tests and real `SharedTaskPage` component tests. A mocked route shell is not page QC.
 8. Run the full gates below. Fix failures, rerun the affected family, then rerun the full gate.
-9. Run GitNexus `detect_changes({scope:"compare", base_ref:"main"})`, update project memory/logs, and commit only after all gates pass.
+9. Run GitNexus `detect_changes({scope:"compare", base_ref:"main"})`, write a work log in `log/`, and commit only after all gates pass.
 
 For repeatable mocked browser layout and interaction QC, run `scripts/browser-qc.cjs` from this skill with `QC_BASE_URL` pointing at the local production preview and a Node runtime where `playwright` is resolvable.
 

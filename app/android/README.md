@@ -1,6 +1,6 @@
 # NTA Task — Android app + widget màn hình chính
 
-Ứng dụng Android **gốc (native Kotlin)** cho hệ thống Task Management (`talent-task.pages.dev`).
+Ứng dụng Android **gốc (native Kotlin)** cho hệ thống Task Management (`project-task-hub.pages.dev`).
 Mục tiêu: theo dõi — cập nhật — nhắc việc ngay trên **màn hình chính** OPPO Find N5
 (ColorOS / Android 15) bằng **widget**, không cần mở trình duyệt.
 
@@ -70,7 +70,7 @@ App nói chuyện với Worker API bằng **Bearer token**:
 Authorization: Bearer <TASK_API_TOKEN>
 ```
 
-- **Địa chỉ máy chủ** mặc định: `https://talent-task.pages.dev` (đổi được trong Cài đặt).
+- **Địa chỉ máy chủ** mặc định: `https://project-task-hub.pages.dev` (đổi được trong Cài đặt).
 - **Token**: dùng `TASK_API_TOKEN` (token chủ sở hữu — cùng token mà dashboard/API dùng).
   Lấy từ secret của Worker `task-management` (`wrangler secret list`), hoặc người phụ trách cấp.
 - Các endpoint dùng: `GET /api/summary`, `GET /api/tasks`, `GET /api/tasks/:id`,
@@ -85,7 +85,7 @@ Authorization: Bearer <TASK_API_TOKEN>
 1. Chép `dist/NTA-Task-v1.0.apk` vào máy (USB / Drive / Telegram…).
 2. Mở file → ColorOS hỏi quyền cài từ nguồn này → **Cho phép** → **Cài đặt**.
 3. Mở app **NTA Task** → tab **Cài đặt**:
-   - Địa chỉ máy chủ: `https://talent-task.pages.dev` (mặc định).
+   - Địa chỉ máy chủ: `https://project-task-hub.pages.dev` (mặc định).
    - Token: dán `TASK_API_TOKEN` → **Lưu & Kiểm tra** (hiện "Đã kết nối: …").
 4. Cho phép **thông báo** khi được hỏi (để nhận nhắc việc).
 

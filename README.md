@@ -18,8 +18,8 @@
 - **Agent goclaw** tạo task, tạo subtask vào task chính, cập nhật trạng thái — có **skill** để tổ chức DB đúng quy tắc.
 - **Dashboard UI** theo chủ nghĩa tối giản: 3 view chính **ListView · KanbanView · CalendarView (timeline)**, màu sắc phân loại hiện đại, cho phép cập nhật trạng thái nhanh + tạo task/subtask nhanh + CRUD Người / Dự án / Bộ phận.
 - **Agent follow-up** nhắc việc và theo dõi task (quá hạn / sắp đến hạn / đứng yên).
-- **Domain chính: `https://talent-task.pages.dev/`** (chốt 2026-08-17 — xem bảng "Domain & hạ tầng production" trong `CLAUDE.md`). Pages project `talent-task` phục vụ SPA và proxy `/api/*` sang Worker `talent-task`; `https://talent-task.yoyodx95.workers.dev` chỉ dùng để deploy/debug hạ tầng, không phải địa chỉ người dùng.
-- Database: **Cloudflare D1 `talent-task`** (`ab3b0638-542a-404d-8e4f-154d73308ab8`, account `b429cce0…`), deploy từ branch `talent`.
+- **Domain chính: `https://project-task-hub.pages.dev/`** (chốt 2026-12-10 — xem bảng "Domain & hạ tầng production" trong `CLAUDE.md`). Pages project `project-task-hub` proxy `/api/*` sang Worker `project-task-hub` (`project-task-hub.pcuranus.workers.dev`).
+- Database: **Cloudflare D1 `project-task-hub`** (`9702c486-1fef-499d-8811-93dd1ce6e9bb`, account `edf89695…` pcuranus), deploy từ branch `talent`.
 - **Repo chính thức: `github.com/Tunglehcmus/Project-Task-Hub`** — public, tạo 2026-12-10 (chuyển từ `TalentVN/talent-task`), remote `origin`, default branch `talent`. Repo `gearvn-com/task-management` là của NTA/GearVN, **khác dự án này**; chỉ đọc lịch sử, không push code Talent Task lên đó.
 
 ## Phạm vi

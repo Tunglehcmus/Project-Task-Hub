@@ -2,11 +2,11 @@
 
 > Nguồn luật đầy đủ: `CLAUDE.md`. File này nhấn mạnh luật GitNexus cho mọi agent.
 
-## Domain chính (CHỐT 2026-08-17)
+## Domain chính (CHỐT 2026-12-10)
 
-**`https://talent-task.pages.dev/`** là địa chỉ duy nhất của sản phẩm — dùng nó trong mọi tài liệu,
-QC, screenshot, test và hướng dẫn. `talent-task.yoyodx95.workers.dev` chỉ để deploy/debug hạ tầng.
-Tuyệt đối không dùng `nta7.net` hay `task-management.theanhbk081.workers.dev` (hạ tầng của NTA, DB
+**`https://project-task-hub.pages.dev/`** là địa chỉ duy nhất của sản phẩm — dùng nó trong mọi tài liệu,
+QC, screenshot, test và hướng dẫn. `project-task-hub.pcuranus.workers.dev` chỉ để deploy/debug hạ tầng.
+Tuyệt đối không dùng hạ tầng cũ `talent-task.*` (account yoyodx95), `nta7.net` hay `task-management.theanhbk081.workers.dev` (hạ tầng của NTA, DB
 khác). Chi tiết đầy đủ ở bảng "Domain & hạ tầng production" trong `CLAUDE.md`.
 
 ## Agent Knowledge & Tracking
@@ -15,7 +15,7 @@ Trước khi làm việc có ý nghĩa, đọc thêm `docs/AGENT_PROJECT_MANAGEM
 
 ## Talent Task sharing / co-work
 
-Khi sửa chia sẻ, quyền người nhận, `/shared`, comment phối hợp, claim, proposal hoặc notification, đọc và làm theo `.claude/skills/talent-task-cowork-qc/SKILL.md`. Production target duy nhất của capability này là `talent-task.pages.dev`, không phải `nta7.net`. Không được kết luận UI PASS chỉ từ route-shell mock; phải test component/page thật và exact role + route + hostname nếu có deploy.
+Khi sửa chia sẻ, quyền người nhận, `/shared`, comment phối hợp, claim, proposal hoặc notification, đọc và làm theo `.claude/skills/talent-task-cowork-qc/SKILL.md`. Production target duy nhất của capability này là `project-task-hub.pages.dev`, không phải `nta7.net`. Không được kết luận UI PASS chỉ từ route-shell mock; phải test component/page thật và exact role + route + hostname nếu có deploy.
 
 ## GitNexus — BẮT BUỘC khai thác tối đa (trước · trong · sau)
 

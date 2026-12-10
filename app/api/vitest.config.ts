@@ -21,13 +21,15 @@ export default defineConfig({
           ENVIRONMENT: "test",
           STALE_DAYS: "5",
           CORS_ORIGIN:
-            "https://talent-task.pages.dev,http://localhost:5173,http://127.0.0.1:5173",
+            "https://project-task-hub.pages.dev,http://localhost:5173,http://127.0.0.1:5173",
           GAUTH_BASE_URL: "mock://primary",
           GAUTH_FALLBACK_BASE_URL: "mock://fallback",
           GAUTH_LOGIN_PATH: "/v1/admin/auth/login/username",
           GAUTH_ME_PATH: "/v1/me",
           GAUTH_TENANT_ID: "test-tenant",
           OWNER_GAUTH_PRINCIPAL_IDS: "nta7",
+          // Prod allow-list (wrangler.jsonc) would reject the mock users.
+          GAUTH_ALLOWED_USERS: "",
         },
       },
     }),

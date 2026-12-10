@@ -3,30 +3,31 @@
 > **AGENT ĐỌC FILE NÀY + `project.yaml` ĐẦU MỖI PHIÊN.**
 > Dự án **standalone**. Repo chính thức: **`github.com/Tunglehcmus/Project-Task-Hub`** (public, tạo 2026-12-10, remote `origin`, default branch `talent`). Repo `gearvn-com/task-management` (remote `origin`) là của NTA — **không phải** dự án này. Xem bảng "Domain & hạ tầng production" ngay dưới.
 
-## Domain & hạ tầng production (CHỐT 2026-08-17 — luật, không phải gợi ý)
+## Domain & hạ tầng production (CHỐT 2026-12-10 — chuyển sang account Cloudflare pcuranus; luật, không phải gợi ý)
 
 | | Giá trị | Vai trò |
 |---|---|---|
-| **Domain chính** | **`https://talent-task.pages.dev/`** | **Địa chỉ duy nhất của sản phẩm.** Mọi tài liệu, QC, screenshot, test E2E, cấu hình client, hướng dẫn người dùng đều dùng host này. |
+| **Domain chính** | **`https://project-task-hub.pages.dev/`** | **Địa chỉ duy nhất của sản phẩm.** Mọi tài liệu, QC, screenshot, test E2E, cấu hình client, hướng dẫn người dùng đều dùng host này. |
 | **Repo của dự án** | **`github.com/Tunglehcmus/Project-Task-Hub`** (public, remote `origin`, default branch `talent`) | Nguồn code chính thức. Push/PR về đây. |
 | Repo cũ | `github.com/gearvn-com/task-management` (remote `origin`) | Của NTA/GearVN, **khác dự án này**. Chỉ đọc lịch sử; không push code Talent Task lên đó. |
-| Worker gốc | `https://talent-task.yoyodx95.workers.dev` | Chỉ để deploy/debug hạ tầng. **Không** phải địa chỉ người dùng, không đưa vào tài liệu như "trang chính". |
+| Worker gốc | `https://project-task-hub.pcuranus.workers.dev` | Chỉ để deploy/debug hạ tầng. **Không** phải địa chỉ người dùng, không đưa vào tài liệu như "trang chính". |
 | Branch deploy | `talent` | `guard-prod-branch.mjs` chặn deploy từ branch khác. |
-| Cloudflare account | `b429cce0d3901b7126da18171d899e27` (yoyodx95) | Cả Pages project `talent-task` lẫn Worker `talent-task`. |
-| D1 | `talent-task` = `ab3b0638-542a-404d-8e4f-154d73308ab8` | |
+| Cloudflare account | `edf89695a0579c01e87f9d12430bd411` (pcuranus@gmail.com) | Cả Pages project `project-task-hub` lẫn Worker `project-task-hub`. Secret prod lưu local ở `app/api/.prod-secrets.local` (gitignored). |
+| D1 | `project-task-hub` = `9702c486-1fef-499d-8811-93dd1ce6e9bb` | Tạo trống 2026-12-10 (không mang data cũ). |
+| Đăng nhập | G-Auth, owner + allow-list = `tungld` (`OWNER_GAUTH_PRINCIPAL_IDS`, `GAUTH_ALLOWED_USERS` trong `wrangler.jsonc`) | Để trống allow-list = cả tenant GEARVN vào được. |
 
-Pages project `talent-task` phục vụ SPA và **proxy `/api/*` sang Worker `talent-task`**, nên với trình
+Pages project `project-task-hub` phục vụ SPA và **proxy `/api/*` sang Worker `project-task-hub`**, nên với trình
 duyệt thì API là **cùng origin** — đó là lý do cookie phiên `tm_gauth` (`HttpOnly` · `Secure` ·
 `SameSite=Lax` · `Path=/api`) hoạt động. Đừng tách frontend sang origin khác nếu chưa đổi cookie sang
 `SameSite=None`.
 
 **Host CẤM dùng** — không phải hạ tầng của dự án này, trỏ nhầm là ghi vào DB người khác:
-`nta7.net` · `task-management.theanhbk081.workers.dev` (Worker + D1 `f43bee19…` của NTA, account
+`talent-task.pages.dev` · `talent-task.yoyodx95.workers.dev` (hạ tầng cũ account yoyodx95, D1 `ab3b0638…`) · `nta7.net` · `task-management.theanhbk081.workers.dev` (Worker + D1 `f43bee19…` của NTA, account
 `66c7a2cd…`) · `api-gauth.uat.gearvn.xyz` khi nói về "production".
 
 ⚠ Hiện có **hai bản frontend cho một backend**: Pages phục vụ bundle riêng, còn Worker tự bundle một
 bản qua binding `ASSETS`. Hai bản lệch nhau. Khi sửa giao diện phải build + deploy đúng chỗ đang
-phục vụ `talent-task.pages.dev`, nếu không sẽ "sửa xong mà không thấy đổi".
+phục vụ `project-task-hub.pages.dev`, nếu không sẽ "sửa xong mà không thấy đổi".
 
 ## Bối cảnh
 

@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
  * Guard for commands that write to LIVE production on the owner's Cloudflare
- * account (yoyodx95@gmail.com): Worker `talent-task` + D1 `talent-task`.
+ * account (pcuranus@gmail.com): Worker `project-task-hub` + D1 `project-task-hub`.
  * Covers deploy, db:migrate:remote and db:seed:remote.
  *
  * Production is deployed from branch `talent`. Other branches — `main` above
@@ -25,7 +25,7 @@ if (branch === PROD_BRANCH) process.exit(0);
 console.error(`
 ✘ CHẶN — lệnh này ghi vào production, nhưng branch hiện tại là "${branch}".
 
-  Production (Worker + D1 \`talent-task\`, account yoyodx95@gmail.com) deploy
+  Production (Worker + D1 \`project-task-hub\`, account pcuranus@gmail.com) deploy
   từ branch \`${PROD_BRANCH}\`. Branch "${branch}" thiếu code đang chạy thật
   (task sharing, migration 0008/0009, binding ASSETS) → chạy tiếp sẽ ĐÈ MẤT
   production.

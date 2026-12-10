@@ -14,7 +14,7 @@ object Prefs {
     private const val KEY_SNAPSHOT = "widget_snapshot"
     private const val KEY_NOTIFIED = "notified_ids"
 
-    const val DEFAULT_BASE = "https://talent-task.pages.dev"
+    const val DEFAULT_BASE = "https://project-task-hub.pages.dev"
 
     private fun sp(context: Context) =
         context.applicationContext.getSharedPreferences(FILE, Context.MODE_PRIVATE)

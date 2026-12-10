@@ -1,11 +1,11 @@
 /**
- * Same-origin API proxy for talent-task.pages.dev.
+ * Same-origin API proxy for project-task-hub.pages.dev.
  *
  * G-Auth uses an HttpOnly SameSite=Lax cookie. Calling workers.dev directly
  * from pages.dev would make that cookie cross-site, so every /api request is
- * forwarded here and the browser keeps the session on talent-task.pages.dev.
+ * forwarded here and the browser keeps the session on project-task-hub.pages.dev.
  */
-const API_ORIGIN = "https://talent-task.yoyodx95.workers.dev";
+const API_ORIGIN = "https://project-task-hub.pcuranus.workers.dev";
 
 export async function onRequest({ request }: { request: Request }) {
   const incoming = new URL(request.url);

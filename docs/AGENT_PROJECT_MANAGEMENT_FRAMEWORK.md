@@ -1,6 +1,7 @@
 # Agent Project Management Framework — Task Management
 
 > Date: 2026-06-21.
+> ⚠ 2026-12-10: repo chuyển sang `Tunglehcmus/Project-Task-Hub`; `.agent/`, `memory/`, `_working/`, `PROGRESS.md`, `HANDOFF.md` đã bị xoá. Các mục bên dưới nhắc tới chúng là lịch sử — nguồn hiện tại: `CLAUDE.md`, `project.yaml`, `docs/`, work log ở `log/`.
 > Purpose: turn scattered rules, work logs, repo state, and external agent/project-management lessons into one operating frame for agents working on this repo.
 
 ## 1. Current Assessment

@@ -35,7 +35,7 @@ npm test                            # vitest integration tests (auto-applies mig
 
 ## Deploy to a real D1 (owner — needs Cloudflare auth)
 
-> ✅ **Already provisioned + deployed.** D1 `talent-task` = `ab3b0638-542a-404d-8e4f-154d73308ab8` on account `b429cce0d3901b7126da18171d899e27`, `wrangler.jsonc` wired, migrations applied remote, secrets set. Deploys from branch `talent` only (`guard-prod-branch.mjs`). The Worker answers on `https://talent-task.yoyodx95.workers.dev`, but the **product domain is `https://talent-task.pages.dev/`** — Pages serves the SPA and proxies `/api/*` here.
+> ✅ **Already provisioned + deployed (2026-12-10).** D1 `project-task-hub` = `9702c486-1fef-499d-8811-93dd1ce6e9bb` on account `edf89695a0579c01e87f9d12430bd411` (pcuranus), `wrangler.jsonc` wired, migrations applied remote, secrets `TASK_API_TOKEN` / `TASK_AGENT_KEY` set (values in gitignored `.prod-secrets.local`). Deploys from branch `talent` only (`guard-prod-branch.mjs`). Worker: `https://project-task-hub.pcuranus.workers.dev`; users go through `https://project-task-hub.pages.dev`.
 >
 > ⚠ Corrected 2026-08-17: this line previously named D1 `task-management` / `f43bee19-…`. That database belongs to NTA's separate deployment (`task-management.theanhbk081.workers.dev`, account `66c7a2cd…`) — pointing at it writes into someone else's data.
 >

@@ -1,7 +1,7 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
-  "name": "talent-task",
-  "account_id": "b429cce0d3901b7126da18171d899e27",
+  "name": "project-task-hub",
+  "account_id": "edf89695a0579c01e87f9d12430bd411",
   "main": "src/index.ts",
   "compatibility_date": "2025-01-01",
   "compatibility_flags": ["nodejs_compat"],
@@ -17,13 +17,13 @@
     "binding": "ASSETS"
   },
 
-  // Cloudflare D1 owned by the Talent Task account. Never point this deploy
-  // configuration at the nta7/task-management database.
+  // Cloudflare D1 owned by the Project Task Hub account (pcuranus, 2026-12-10).
+  // Never point this deploy configuration at talent-task (yoyodx95) or nta7.
   "d1_databases": [
     {
       "binding": "DB",
-      "database_name": "talent-task",
-      "database_id": "ab3b0638-542a-404d-8e4f-154d73308ab8",
+      "database_name": "project-task-hub",
+      "database_id": "9702c486-1fef-499d-8811-93dd1ce6e9bb",
       "migrations_dir": "migrations"
     }
   ],
@@ -33,7 +33,7 @@
   "vars": {
     "ENVIRONMENT": "production",
     "STALE_DAYS": "5",
-    "CORS_ORIGIN": "https://talent-task.pages.dev,https://talent-task.yoyodx95.workers.dev,http://localhost:5173,http://127.0.0.1:5173",
+    "CORS_ORIGIN": "https://project-task-hub.pages.dev,https://project-task-hub.pcuranus.workers.dev,http://localhost:5173,http://127.0.0.1:5173",
     "GAUTH_BASE_URL": "https://gauth-api.gearvn.xyz",
     // 2026-08-17: fallback trỏ về PRODUCTION. Trước đây trỏ UAT
     // (`api-gauth.uat.gearvn.xyz`) — UAT chết (503) khiến mọi lần đăng nhập
@@ -43,6 +43,8 @@
     "GAUTH_LOGIN_PATH": "/v1/admin/auth/login/username",
     "GAUTH_ME_PATH": "/v1/me",
     "GAUTH_TENANT_ID": "019b01a2-3647-7a8f-98ad-67cc00c35d8c",
-    "OWNER_GAUTH_PRINCIPAL_IDS": "taitd,tai_ncv"
+    "OWNER_GAUTH_PRINCIPAL_IDS": "tungld",
+    // Only these G-Auth users may sign in. Empty = every user of the tenant.
+    "GAUTH_ALLOWED_USERS": "tungld"
   }
 }
