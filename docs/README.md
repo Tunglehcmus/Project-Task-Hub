@@ -35,4 +35,3 @@ Thư mục này chứa tài liệu chính thức của dự án con.
 | `app/api/` | Worker API (Hono+Drizzle+Zod) — M1, `app/api/README.md` |
 | `app/api/tools/` | Importer `TASKS.md` (dry-run) + seeder — M1.5 |
 | `app/web/` | Dashboard React (List/Kanban/Calendar) — M2+M4, `app/web/README.md` |
-| `agent-config/talent-task-de/`, `skills/` | Agent goclaw split-role config + skills — M3 |

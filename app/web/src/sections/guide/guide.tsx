@@ -314,8 +314,7 @@ const BUILD_LOG: { tag: string; title: string; tone: Tone; status: string; detai
         <Kbd>đối-tác</Kbd>), cố ý <b>không</b> đẻ nhãn trùng cột (gấp→ưu tiên, tên
         phòng→bộ phận, bảo mật/hàng-cũ→dự án). Tự gắn nhãn cho <b>958/1429 việc</b> cũ
         (67%; tối đa 2 nhãn/việc) — còn lại để trống là đúng, <b>không nhồi cho ngợp</b>.
-        Trợ lý bị <b>khóa vào đúng 8 nhãn</b> (nhãn lạ bị từ chối). Chi tiết:{" "}
-        <Kbd>agent-config/&lt;agent&gt;/TAGS.md</Kbd>.
+        Trợ lý bị <b>khóa vào đúng 8 nhãn</b> (nhãn lạ bị từ chối).
       </>
     ),
   },

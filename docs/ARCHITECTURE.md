@@ -117,9 +117,8 @@ flowchart TD
   ROOT --> DOCS["docs/<br/>PRD · RESEARCH · RUNBOOK · ARCHITECTURE · HUONG-DAN"]
   ROOT --> API["app/api/<br/>Worker: src/{db,lib,services,routes,validators} · migrations · seed · test"]
   ROOT --> WEB["app/web/<br/>SPA: src/{lib,services,hooks,sections,components} · test"]
-  ROOT --> AGENT["agent-config/talent-task-de/<br/>IDENTITY·SOUL·AGENTS_*·CAPABILITIES·SKILL·DB_WRITE_FAST_PATH·USER_PREDEFINED"]
-  ROOT --> SKILLS["skills/<br/>task-create · task-update · task-query · agent-skill-bindings.yaml"]
   ROOT --> TOOLS["app/api/tools/<br/>import-tasks.mjs (dry-run) · seed-import.mjs"]
+  AGENT["AI agent / Claude Code<br/>(MCP client)"]
   API -. "MCP 12 tool" .-> AGENT
   WEB -. "REST" .-> API
 ```
