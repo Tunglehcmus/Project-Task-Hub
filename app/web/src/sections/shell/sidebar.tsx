@@ -4,7 +4,6 @@ import {
   Columns3,
   CalendarDays,
   GanttChart,
-  Workflow,
   FolderKanban,
   Users,
   Building2,
@@ -26,7 +25,6 @@ const SECTIONS: { title: string; items: NavItem[] }[] = [
     title: "Vận hành",
     items: [
       { to: "/shared", label: "Chia sẻ", icon: Inbox },
-      { to: "/workflows", label: "Luồng xử lý", icon: Workflow },
     ],
   },
   {

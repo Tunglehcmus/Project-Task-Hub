@@ -7,10 +7,6 @@
   "compatibility_flags": ["nodejs_compat"],
   "observability": { "enabled": true },
 
-  // M6 — hourly Cron Trigger for AgentBrain meeting-action-items sync. The
-  // handler is gated OFF by default (app_settings `agentbrain_cron_enabled`),
-  // so this trigger does nothing until the owner opts in.
-  "triggers": { "crons": ["0 * * * *"] },
 
   "assets": {
     "directory": "../web/dist",

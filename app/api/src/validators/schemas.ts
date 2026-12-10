@@ -227,68 +227,6 @@ export const mcpRequestSchema = z.object({
   params: z.record(z.string(), z.unknown()).optional(),
 });
 
-/* -------------------- Workflow manual intake --------------------- */
-
-// A real date string (rejects garbage that would corrupt SQLite datetime()).
-const dateString = isoString.refine((s) => !Number.isNaN(Date.parse(s)), {
-  message: "invalid date",
-});
-
-export const intakeItemSchema = z.object({
-  rawText: z.string().max(2000).optional(),
-  title: z.string().max(1000), // may be "" → parked as needs_review
-  project: z.string().min(1).nullable().optional(),
-  department: z.string().min(1).nullable().optional(),
-  assignee: z.string().min(1).nullable().optional(),
-  labels: z.array(z.string().min(1)).max(20).optional(),
-  priority: priorityEnum.optional(),
-  dueAt: dateString.nullable().optional(),
-});
-
-// Cap per the per-item create fan-out (each item ≈ several D1 statements) so a
-// single synchronous request can't wedge the Worker mid-run.
-export const INTAKE_MAX_ITEMS = 50;
-export const intakeSchema = z.object({
-  items: z.array(intakeItemSchema).min(1).max(INTAKE_MAX_ITEMS),
-  process: z.boolean().optional(),
-});
-
-export const askTaskDeSchema = z.object({
-  message: z.string().min(1).max(5000),
-});
-
-const ymd = z.string().regex(/^\d{4}-\d{2}-\d{2}$/, "expected YYYY-MM-DD");
-export const syncAgentBrainSchema = z.object({
-  limit: z.number().int().min(1).max(100).optional(),
-  dryRun: z.boolean().optional(),
-  from: ymd.nullable().optional(),
-  to: ymd.nullable().optional(),
-  excludeProcessed: z.boolean().optional(),
-  // M8 two-phase: "extract" tách transcript → queue, "drain" tạo task qua task-de.
-  phase: z.enum(["extract", "drain"]).optional(),
-  // M9 review gate: extract a SPECIFIC meeting, staged for approval.
-  meetingId: z.string().min(1).max(200).optional(),
-  stage: z.boolean().optional(),
-  // approve these staged item ids → create them (others discarded).
-  approveIds: z.array(z.number().int()).max(200).optional(),
-});
-
-// M10 — conversational "Trợ lý" turn.
-export const workflowChatSchema = z.object({
-  message: z.string().min(1).max(1000),
-  from: ymd.nullable().optional(),
-  to: ymd.nullable().optional(),
-  meetings: z
-    .array(
-      z.object({
-        id: z.string().min(1).max(200),
-        title: z.string().max(500),
-        date: z.string().max(20),
-      }),
-    )
-    .max(50)
-    .optional(),
-});
 
 export type CreateTaskBody = z.infer<typeof createTaskSchema>;
 export type UpdateTaskBody = z.infer<typeof updateTaskSchema>;

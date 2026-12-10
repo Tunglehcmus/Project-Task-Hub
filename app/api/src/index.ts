@@ -1,13 +1,7 @@
 import { Hono } from "hono";
 import { cors } from "hono/cors";
 import { createMiddleware } from "hono/factory";
-import { eq } from "drizzle-orm";
 import { getDb } from "./db/client";
-import { appSettings } from "./db/schema";
-import {
-  extractMeetingsToQueue,
-  drainMeetingTaskQueue,
-} from "./services/workflow";
 import { ApiError } from "./lib/errors";
 import { fail } from "./lib/response";
 import { requireAuth, requireAgentAuth } from "./lib/auth";
@@ -26,7 +20,6 @@ import {
 import { metaRoute } from "./routes/meta";
 import { mcpRoute } from "./routes/mcp";
 import { adminRoute } from "./routes/admin";
-import { workflowsRoute } from "./routes/workflows";
 import { sharedRoute } from "./routes/shared";
 
 /** Build a per-request Drizzle client and stash it on the context. */
@@ -104,7 +97,6 @@ authed.route("/departments", departmentsRoute);
 authed.route("/people", peopleRoute);
 authed.route("/labels", labelsRoute);
 authed.route("/admin", adminRoute); // owner-only merge / bulk-assign
-authed.route("/workflows", workflowsRoute); // Ops Console activity (read-back)
 authed.route("/", metaRoute); // /summary, /settings
 api.route("/", authed);
 
@@ -134,31 +126,4 @@ app.onError((err, c) => {
 /* --------------------------- export ----------------------------- */
 export default {
   fetch: app.fetch,
-  /**
-   * Cron Trigger (M8). Gated OFF by default: only runs the AgentBrain meeting
-   * pipeline when app_settings `agentbrain_cron_enabled` = 'true', so deploying
-   * the cron never auto-creates tasks until the owner opts in. Each tick extracts
-   * ONE new meeting → queues its action items, then drains a couple of queued
-   * items through task-de (so the queue empties gradually within time budget).
-   * Idempotent. Manual trigger: POST /api/workflows/sync-agentbrain.
-   */
-  async scheduled(_event: ScheduledController, env: Env, ctx: ExecutionContext) {
-    ctx.waitUntil(
-      (async () => {
-        try {
-          const db = getDb(env.DB);
-          const [flag] = await db
-            .select({ v: appSettings.value })
-            .from(appSettings)
-            .where(eq(appSettings.key, "agentbrain_cron_enabled"))
-            .limit(1);
-          if (flag?.v !== "true") return; // disabled until the owner opts in
-          await extractMeetingsToQueue(db, env, { limit: 1, triggeredBy: "cron" });
-          await drainMeetingTaskQueue(db, env, { limit: 4, triggeredBy: "cron" });
-        } catch (err) {
-          console.error("scheduled agentbrain sync failed:", err);
-        }
-      })(),
-    );
-  },
 } satisfies ExportedHandler<Env>;

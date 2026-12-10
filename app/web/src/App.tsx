@@ -9,8 +9,6 @@ import { PeoplePage } from "@/sections/master/people-page";
 import { DepartmentsPage } from "@/sections/master/departments-page";
 import { LabelsPage } from "@/sections/master/labels-page";
 import { SettingsPage } from "@/sections/master/settings";
-import { WorkflowsPage } from "@/sections/workflows/workflows-page";
-import { WorkflowDetailPage } from "@/sections/workflows/workflow-detail-page";
 import { AuthGate } from "@/sections/auth/auth-gate";
 import { useSharingSession } from "@/hooks/queries/use-sharing";
 import { SharedLayout } from "@/sections/sharing/shared-layout";
@@ -82,8 +80,6 @@ export function AccessRoutes() {
     <Routes>
       <Route element={<Layout />}>
         <Route index element={<BoardPage />} />
-        <Route path="workflows" element={<WorkflowsPage />} />
-        <Route path="workflows/:slug" element={<WorkflowDetailPage />} />
         <Route path="projects" element={<ProjectsPage />} />
         <Route path="people" element={<PeoplePage />} />
         <Route path="departments" element={<DepartmentsPage />} />

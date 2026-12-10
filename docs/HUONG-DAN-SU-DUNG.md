@@ -176,32 +176,6 @@ Chọn cách xem ở **sidebar bên trái** (nhóm *Workspace*: List · Kanban �
 - **Đánh dấu xong mà còn việc con?** Hệ thống hỏi xác nhận trước khi đóng.
 - **Lỡ tay?** Mọi đổi trạng thái đều ghi lịch sử; dữ liệu sao lưu khôi phục theo thời điểm (xem `RUNBOOK.md`).
 
-## 8b. Tạo task từ biên bản họp (mục **Luồng xử lý**)
-
-Vào **Luồng xử lý** (`/workflows`) → mở luồng → có 2 cách, cùng một kết quả:
-
-**Cách 1 — Trợ lý (chat, dễ nhất).** Tab **Trợ lý**, trò chuyện:
-1. `liệt kê meeting` → trợ lý liệt kê các cuộc họp gần đây (đánh số).
-2. `tách số 2` (hoặc `tách Chế tài`) → đọc biên bản, tách ra **danh sách việc**
-   (chưa tạo task). Mất ~1 phút — đừng đóng tab.
-3. Lọc: `bỏ 3` · `chỉ giữ 1 và 2`.
-4. `tạo` (hoặc `tạo việc 1 và 2`) → **task-de** tạo từng task, báo kết quả ngay
-   trong chat (✅ mã task). Nhiều việc thì gõ `tạo tiếp`.
-5. `trạng thái` để xem còn lại · `hủy` để bỏ hết.
-
-**Cách 2 — Nút bấm (tab Tiếp nhận → “Đồng bộ AgentBrain”).**
-**Xem trước** (chọn cuộc họp) → **Tách** → **tick bỏ việc rác** → **Tạo** (chạy
-realtime, hiện từng task). Refresh giữa chừng không mất tiến trình.
-
-Điểm quan trọng: hệ **chỉ tạo việc bạn duyệt** — không tự quét/tạo bừa. Một cuộc
-họp ra **vài task gọn** (1 task “Soạn văn bản quy định” gom các điều khoản đã chốt
-+ các việc vận hành), không phải 20 task rác. Task tạo xong xem ở tab **Runs**.
-
----
-
-> Phần dưới đây dành cho ai muốn nắm **tình trạng dự án**.
-> ✅ Xong · 🟡 Một phần · ⛔ Chờ / Tùy chọn — _cập nhật theo work log `_working/2026-06-13_subtask-dnd-quickcmd.md`._
-
 ## 9. Tính năng & trạng thái thực hiện
 
 | Nhóm | Tính năng | Trạng thái |

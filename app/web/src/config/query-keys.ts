@@ -13,10 +13,6 @@ export const queryKeys = {
   people: ["people"] as const,
   departments: ["departments"] as const,
   labels: ["labels"] as const,
-  workflows: {
-    activity: ["workflows", "activity"] as const,
-    capabilities: ["workflows", "capabilities"] as const,
-  },
   sharing: {
     session: ["sharing", "session"] as const,
     inbox: ["sharing", "inbox"] as const,

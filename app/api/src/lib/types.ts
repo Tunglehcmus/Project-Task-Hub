@@ -7,14 +7,6 @@ export interface Env {
   // secrets (wrangler secret put / .dev.vars) — never committed
   TASK_API_TOKEN?: string; // dashboard + REST writes
   TASK_AGENT_KEY?: string; // agent (MCP) + follow-up cron
-  // M4 — delegate NL intake to GoClaw task-de (server-side only, never browser)
-  GOCLAW_TASK_DE_WAKE_TOKEN?: string; // GoClaw API key (wrangler secret)
-  GOCLAW_HTTP_BASE?: string; // default https://goclaw-mcp.nta7.net
-  GOCLAW_USER_ID?: string; // default "system"
-  // M6 — scheduled/manual sync of meeting action items from AgentBrain
-  AGENTBRAIN_API_KEY?: string; // AgentBrain MCP key (wrangler secret)
-  AGENTBRAIN_MCP_URL?: string; // default https://agent-brain-mcp.hi.gearvn.xyz/mcp
-  AGENTBRAIN_TRACKER_ID?: string; // knowledge id of the action-items tracker
   // G-Auth integration (non-secret except optional allow-list policy).
   GAUTH_BASE_URL?: string;
   GAUTH_FALLBACK_BASE_URL?: string;
