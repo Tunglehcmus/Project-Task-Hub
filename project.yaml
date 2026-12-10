@@ -1,0 +1,44 @@
+schema_version: 1
+slug: task-management
+name: He thong quan ly task ca nhan + du an (Task Management)
+status: not-scoped
+health: yellow
+priority: P1
+owner: TBD
+backup: TBD
+start_date: "2026-06-13"
+due_date: null
+data_classification: internal
+source_of_truth:
+  - docs/README.md
+  - docs/RESEARCH.md
+  - docs/PRD.md
+  - docs/AGENT_PROJECT_MANAGEMENT_FRAMEWORK.md
+deliverables:
+  - README.md
+  - docs/RESEARCH.md
+  - docs/PRD.md
+  - docs/AGENT_PROJECT_MANAGEMENT_FRAMEWORK.md
+production:
+  # CHOT 2026-08-17 — domain chinh duy nhat cua san pham.
+  primary_domain: "https://talent-task.pages.dev/"
+  # Chi de deploy/debug ha tang, KHONG phai dia chi nguoi dung.
+  worker_origin: "https://talent-task.yoyodx95.workers.dev"
+  pages_project: talent-task
+  worker: talent-task
+  deploy_branch: talent
+  # Repo chinh thuc cua du an (private, tao 2026-08-17).
+  repo: "github.com/Tunglehcmus/Project-Task-Hub"
+  repo_remote: origin
+  # Repo goc truoc khi chuyen giao (2026-12-10).
+  previous_repo: "github.com/TalentVN/talent-task"
+  # Repo cua NTA/GearVN — KHONG phai du an nay, chi doc lich su.
+  legacy_repo: "github.com/gearvn-com/task-management"
+  cloudflare_account_id: b429cce0d3901b7126da18171d899e27
+  d1: { name: talent-task, id: ab3b0638-542a-404d-8e4f-154d73308ab8 }
+  # Ha tang cua NTA — KHONG duoc tro toi, DB khac.
+  forbidden_hosts:
+    - nta7.net
+    - task-management.theanhbk081.workers.dev
+next_action: "M1-M5 DONE+verified. UI react-arch MERGED vao main; branch refactor da xoa (local+remote). LIVE tai https://talent-task.pages.dev: Pages project talent-task proxy /api/* sang Worker talent-task, D1 talent-task ab3b0638, account b429cce0, deploy tu branch talent. (Sua 2026-08-17: gia tri cu 'Worker task-management, D1 f43bee19, account 66c7a2cd' la ha tang NTA, ghi nham.) GitHub authoritative repo: gearvn-com/task-management; repo ca nhan cu da xoa. G-AUTH PROD LOGIN FIXED+verified (login 200 + cookie tm_gauth; root cause 2026-06-18: worker chay main thieu route /auth -> deploy refactor co /auth, version e5beec86). LOCAL DEV AUTH FIXED 2026-06-21: CORS 127.0.0.1 (e1769dd), HTTP-local cookie secure flag (e8fa165), web API base aligned to 127.0.0.1 when page host is 127.0.0.1 (2e71aba). MCP task-api trong goclaw (12 tool contract), agent task-de ghi task OK (vd TASK-2026-1435). CHI CON GOVERNANCE: chot owner/backup -> scoped. Tuy chon: nang drizzle-orm >=0.45.2 (audit); timeline/subtask-that/summary cron."
+last_updated: "2026-08-17"

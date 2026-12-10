@@ -1,0 +1,4 @@
+interface:
+  display_name: "Talent Task Co-work QC"
+  short_description: "Audit và QC toàn diện luồng chia sẻ co-work Talent Task"
+  default_prompt: "Use $talent-task-cowork-qc to audit or implement the Talent Task co-work sharing flow and run its full QC matrix."

@@ -1,0 +1,48 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "talent-task",
+  "account_id": "b429cce0d3901b7126da18171d899e27",
+  "main": "src/index.ts",
+  "compatibility_date": "2025-01-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "observability": { "enabled": true },
+
+  // M6 — hourly Cron Trigger for AgentBrain meeting-action-items sync. The
+  // handler is gated OFF by default (app_settings `agentbrain_cron_enabled`),
+  // so this trigger does nothing until the owner opts in.
+  "triggers": { "crons": ["0 * * * *"] },
+
+  "assets": {
+    "directory": "../web/dist",
+    "binding": "ASSETS"
+  },
+
+  // Cloudflare D1 owned by the Talent Task account. Never point this deploy
+  // configuration at the nta7/task-management database.
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "talent-task",
+      "database_id": "ab3b0638-542a-404d-8e4f-154d73308ab8",
+      "migrations_dir": "migrations"
+    }
+  ],
+
+  // Non-secret vars. Secrets (TASK_API_TOKEN, TASK_AGENT_KEY) are provided via
+  // `wrangler secret put <NAME>` in prod, and via `.dev.vars` locally (gitignored).
+  "vars": {
+    "ENVIRONMENT": "production",
+    "STALE_DAYS": "5",
+    "CORS_ORIGIN": "https://talent-task.pages.dev,https://talent-task.yoyodx95.workers.dev,http://localhost:5173,http://127.0.0.1:5173",
+    "GAUTH_BASE_URL": "https://gauth-api.gearvn.xyz",
+    // 2026-08-17: fallback trỏ về PRODUCTION. Trước đây trỏ UAT
+    // (`api-gauth.uat.gearvn.xyz`) — UAT chết (503) khiến mọi lần đăng nhập
+    // báo "G-Auth request failed (503)" thay vì lỗi thật, và khoá owner ra
+    // ngoài hoàn toàn. Production KHÔNG được phụ thuộc môi trường UAT.
+    "GAUTH_FALLBACK_BASE_URL": "https://gauth-api.gearvn.xyz",
+    "GAUTH_LOGIN_PATH": "/v1/admin/auth/login/username",
+    "GAUTH_ME_PATH": "/v1/me",
+    "GAUTH_TENANT_ID": "019b01a2-3647-7a8f-98ad-67cc00c35d8c",
+    "OWNER_GAUTH_PRINCIPAL_IDS": "taitd,tai_ncv"
+  }
+}

@@ -1,0 +1,33 @@
+# deps / build
+node_modules/
+dist/
+.wrangler/
+*.tsbuildinfo
+
+# env / secrets — NEVER commit (see CLAUDE.md "KHÔNG làm")
+.dev.vars
+.dev.vars.*
+*.local
+.env
+.env.*
+
+# local D1 / sqlite scratch
+*.sqlite
+*.sqlite-*
+
+# editor / OS
+.DS_Store
+.idea/
+.vscode/
+
+# imported raw data — internal, kept out of repo (see data/README.md)
+data/TASKS.md
+data/*.raw.*
+# M1.5 import dry-run output (cleaned tasks + report contain internal names/PII)
+data/_import_out/
+
+# work-log screenshots may capture real/internal task data → keep out of repo
+_working/*.png
+_working/*.jpg
+.gitnexus
+.agent/projectnexus/

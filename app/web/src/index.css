@@ -1,0 +1,223 @@
+@import "tailwindcss";
+
+/* class-based dark mode */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Semantic chrome tokens → Tailwind utilities (bg-background, text-foreground, …).
+   Values indirect through CSS vars so .dark can re-theme at runtime. */
+@theme {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-border: var(--border);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-info: var(--info);
+}
+
+:root {
+  --background: #f6f8fb;
+  --foreground: #0f1623;
+  --card: #ffffff;
+  --muted: #eef2f7;
+  --muted-foreground: #5a6573;
+  --border: #e2e8f1;
+  --primary: #0891b2; /* cyan-600 — Agent Brain accent (AA on light) */
+  --primary-foreground: #ffffff;
+  --sidebar: #ffffff;
+  --destructive: #dc2626; /* red-600 — matches pre-refactor text shade + AA contrast on white */
+  --destructive-foreground: #ffffff;
+  --success: #059669; /* emerald-600 */
+  --warning: #d97706; /* amber-600 */
+  --info: #2563eb; /* blue-600 */
+  --scrollbar-track: #edf2f7;
+  --scrollbar-thumb: #c4cedb;
+  --scrollbar-thumb-hover: #9aa8b8;
+
+  /* ── Domain tokens (Phase 3) — single source of truth for task chips ──
+     Light values = exact pre-Phase-3 hex (no visual change). Dark values
+     lift muted/gray tones that were unreadable on the dark surface. */
+
+  /* Status (PRD §10.4) — used by StatusDot / StatusChip / StatusSelect */
+  --status-not-started: #3b82f6;
+  --status-in-progress: #f59e0b;
+  --status-done: #10b981;
+  --status-cancelled: #9ca3af;
+
+  /* Priority (PRD §10.4) — used by PriorityFlag */
+  --priority-urgent: #ef4444;
+  --priority-high: #f97316;
+  --priority-medium: #eab308;
+  --priority-low: #94a3b8;
+
+  /* Due tone (PRD §10.2) — used by DueBadge */
+  --due-overdue: #ef4444;
+  --due-today: #f59e0b;
+  --due-tomorrow: #eab308;
+  --due-soon: #6b7280;
+  --due-future: #9ca3af;
+
+  /* Notion label palette (dot / text); bg uses dot at ~13% alpha */
+  --label-gray-dot: #9ca3af;
+  --label-gray-text: #6b7280;
+  --label-brown-dot: #a3795b;
+  --label-brown-text: #8a6244;
+  --label-orange-dot: #f97316;
+  --label-orange-text: #c2570c;
+  --label-yellow-dot: #eab308;
+  --label-yellow-text: #a16207;
+  --label-green-dot: #10b981;
+  --label-green-text: #047857;
+  --label-blue-dot: #3b82f6;
+  --label-blue-text: #1d4ed8;
+  --label-purple-dot: #8b5cf6;
+  --label-purple-text: #6d28d9;
+  --label-pink-dot: #ec4899;
+  --label-pink-text: #be185d;
+  --label-red-dot: #ef4444;
+  --label-red-text: #b91c1c;
+  --label-indigo-dot: #5e6ad2;
+  --label-indigo-text: #4751b8;
+
+  /* Quick-add entity accent text (categorical). bg stays the literal
+     `bg-{color}-500/15` utility (mode-invariant); only text is tokenized. */
+  --accent-project-text: #4f46e5; /* indigo-600 */
+  --accent-label-text: #9333ea; /* purple-600 */
+  --accent-assignee-text: #2563eb; /* blue-600 */
+  --accent-department-text: #059669; /* emerald-600 */
+  --accent-priority-text: #ea580c; /* orange-600 */
+  --accent-due-text: #d97706; /* amber-600 */
+}
+
+.dark {
+  --background: #0a0d14;
+  --foreground: #e7eaf0;
+  --card: #10141d;
+  --muted: #1a1f2b;
+  --muted-foreground: #828b9a;
+  --border: #1c2230;
+  --primary: #22d3ee; /* cyan-400 — Agent Brain accent */
+  --primary-foreground: #04181e;
+  --sidebar: #0c1019;
+  --destructive: #f87171;
+  --destructive-foreground: #ffffff;
+  --success: #34d399;
+  --warning: #fbbf24;
+  --info: #60a5fa;
+  --scrollbar-track: #0f141f;
+  --scrollbar-thumb: #273244;
+  --scrollbar-thumb-hover: #3a475c;
+
+  /* ── Domain tokens (Phase 3) — dark overrides ──
+     Saturated hues brightened one shade; gray/muted tones lifted so they
+     read on the dark surface instead of disappearing. */
+
+  /* Status */
+  --status-not-started: #60a5fa;
+  --status-in-progress: #fbbf24;
+  --status-done: #34d399;
+  --status-cancelled: #9aa1ab;
+
+  /* Priority */
+  --priority-urgent: #f87171;
+  --priority-high: #fb923c;
+  --priority-medium: #facc15;
+  --priority-low: #a8b3c4;
+
+  /* Due tone */
+  --due-overdue: #f87171;
+  --due-today: #fbbf24;
+  --due-tomorrow: #facc15;
+  --due-soon: #9aa1ab;
+  --due-future: #8b929d;
+
+  /* Notion label palette — dot brightened, text lifted to ~300 shades */
+  --label-gray-dot: #9aa1ab;
+  --label-gray-text: #b0b6bf;
+  --label-brown-dot: #c79a78;
+  --label-brown-text: #cfa987;
+  --label-orange-dot: #fb923c;
+  --label-orange-text: #fdba74;
+  --label-yellow-dot: #facc15;
+  --label-yellow-text: #fde047;
+  --label-green-dot: #34d399;
+  --label-green-text: #6ee7b7;
+  --label-blue-dot: #60a5fa;
+  --label-blue-text: #93c5fd;
+  --label-purple-dot: #a78bfa;
+  --label-purple-text: #c4b5fd;
+  --label-pink-dot: #f472b6;
+  --label-pink-text: #f9a8d4;
+  --label-red-dot: #f87171;
+  --label-red-text: #fca5a5;
+  --label-indigo-dot: #7c84e8;
+  --label-indigo-text: #a5acf2;
+
+  /* Quick-add entity accent text — lifted to 300 shades (matches old dark:) */
+  --accent-project-text: #a5b4fc; /* indigo-300 */
+  --accent-label-text: #d8b4fe; /* purple-300 */
+  --accent-assignee-text: #93c5fd; /* blue-300 */
+  --accent-department-text: #6ee7b7; /* emerald-300 */
+  --accent-priority-text: #fdba74; /* orange-300 */
+  --accent-due-text: #fcd34d; /* amber-300 */
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+/* App-shell scroll lock: the layout is a fixed 100dvh flex shell whose scrolling
+   lives in `main` (overflow-y-auto) and inner scrollers (list/kanban/sidebar).
+   Without this, tall content inside a nested overflow:auto scroller (e.g. the
+   List view) still inflates the viewport's own scroll height, so wheeling
+   outside that scroller drags the whole shell off into blank space. Locking the
+   document scroll keeps every view pinned; inner scrollers are unaffected. */
+html,
+body {
+  overflow: hidden;
+}
+html {
+  scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
+}
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family:
+    ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+* {
+  scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
+}
+
+*::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+*::-webkit-scrollbar-track {
+  background: var(--scrollbar-track);
+}
+
+*::-webkit-scrollbar-thumb {
+  background-color: var(--scrollbar-thumb);
+  border: 2px solid var(--scrollbar-track);
+  border-radius: 999px;
+}
+
+*::-webkit-scrollbar-thumb:hover {
+  background-color: var(--scrollbar-thumb-hover);
+}
+
+*::-webkit-scrollbar-corner {
+  background: var(--scrollbar-track);
+}
